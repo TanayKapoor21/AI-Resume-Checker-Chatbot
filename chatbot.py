@@ -1,14 +1,9 @@
-from openai import OpenAI
+import google.generativeai as genai
 import os
 
-client = OpenAI(api_key=os.getenv("AIzaSyAs4-VaW3vuyjJhtJBSrE86_olrsnFhir8"))
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 def chatbot_response(prompt, resume_text):
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": "You are an expert resume reviewer."},
-            {"role": "user", "content": f"Resume:\n{resume_text}\n\nQuestion:\n{prompt}"}
-        ]
-    )
-    return response.choices[0].message.content
+    model = genai.GenerativeModel("gemini-1.5-flash")
+    response = model.generate_content(f"You are an expert resume reviewer. Resume:\n{resume_text}\n\nQuestion:\n{prompt}")
+    return response.text

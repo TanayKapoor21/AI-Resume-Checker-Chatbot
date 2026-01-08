@@ -1,0 +1,2 @@
+- [x] Update requirements.txt to include google-generativeai
+- [x] Modify chatbot.py to use Google Generative AI instead of OpenAI
