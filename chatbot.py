@@ -1,6 +1,6 @@
 import openai
 
-openai.api_key = "YOUR_API_KEY"
+openai.api_key = "AIzaSyAs4-VaW3vuyjJhtJBSrE86_olrsnFhir8"
 
 def chatbot_response(prompt, resume_text):
     response = openai.ChatCompletion.create(
