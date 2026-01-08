@@ -1,7 +1,6 @@
 import google.generativeai as genai
-import os
 
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+genai.configure(api_key="AIzaSyAs4-VaW3vuyjJhtJBSrE86_olrsnFhir8")
 
 def chatbot_response(prompt, resume_text):
     model = genai.GenerativeModel("gemini-1.5-flash")
